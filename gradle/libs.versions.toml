@@ -1,6 +1,6 @@
 [versions]
 # Compiles Kotlin itself (built-in Kotlin), with the Kotlin Gradle plugin at the kotlin version.
-agp = "9.4.1"
+agp = "9.5.3"
 kotlin = "2.4.21"
 coroutines = "1.11.0"
 serialization = "1.12.0"
