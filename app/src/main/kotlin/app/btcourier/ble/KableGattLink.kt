@@ -366,19 +366,9 @@ class KableGattLink private constructor(
             val peripheral =
                 Peripheral(address.toIdentifier()) {
                     transport = Transport.Le
-                    if (mtu > GattProfile.DEFAULT_MTU) {
-                        onServicesDiscovered {
-                            // Before observations start, so the first notification already uses the
-                            // large MTU. A refusal leaves the default 23, which the codecs still handle.
-                            try {
-                                requestMtu(mtu)
-                            } catch (e: IOException) {
-                                // Keep the default MTU.
-                            } catch (e: IllegalStateException) {
-                                // GattRequestRejectedException: keep the default MTU.
-                            }
-                        }
-                    }
+                    // Kable requests it before service discovery, so the first notification already
+                    // uses the large MTU. A refused request fails the connect.
+                    this.mtu = mtu.takeIf { it > GattProfile.DEFAULT_MTU }
                 } as AndroidPeripheral
             // Kable writes ENABLE_NOTIFICATION_VALUE (0x0001) when a characteristic offers notify,
             // which every profile's characteristics do; for the WiCAN's FFF3 that is the fast
