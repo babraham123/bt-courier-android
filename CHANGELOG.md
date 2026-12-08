@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.5] - 2026-12-08
+
+### Changed
+
+- A device that refuses the larger Bluetooth packet size (MTU) now fails to connect, where
+  it used to stay at the default size.
+- Updated libraries, among them Kable 0.46, Compose 1.13 and the HiveMQ MQTT client 1.4.2.
+  Builds against Android SDK 37.1.
+
 ## [0.0.4] - 2026-10-26
 
 ### Changed

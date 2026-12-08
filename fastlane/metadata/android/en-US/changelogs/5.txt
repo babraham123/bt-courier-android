@@ -1,0 +1,1 @@
+A device that refuses the larger Bluetooth packet size (MTU) now fails to connect, where it used to stay at the default size. Updated libraries.
